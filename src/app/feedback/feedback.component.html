@@ -1,0 +1,40 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-10">
+      <h3 style="text-align:center">Feedback Form</h3>
+      <h5 style="text-align:center">If you have a suggestion or any feedback for us, we'd love to hear it</h5>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="offset-2 col-md-6">
+      <form [formGroup]="feedbackForm" (ngSubmit)="SubmitForm(feedbackForm)">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" class="form-control" formControlName="name">
+          <p *ngIf="feedbackForm.controls.name.errors?.required &&  feedbackForm.controls.name.touched" class="alert alert-danger">Please provide the Name!</p>
+        </div>
+        <br />
+        <div class="form-group">
+          <label>EmailID</label>
+          <input type="text" class="form-control" formControlName="emailId">
+          <p *ngIf="feedbackForm.controls.emailId.errors?.required &&  feedbackForm.controls.emailId.touched" class="alert alert-danger">The EmailId is required!</p>
+          <p *ngIf="feedbackForm.controls.emailId.errors?.emailError &&  feedbackForm.controls.emailId.touched" class="alert alert-danger">{{feedbackForm.controls.emailId.errors?.emailError.message}}</p>
+        </div>
+        <br /> 
+        <div class="form-group">
+          <label>Please leave your feedback below</label>
+          <textarea class="form-control" formControlName="feedback" rows="5" cols="30"></textarea>
+          <p *ngIf="feedbackForm.controls.feedback.errors?.required &&  feedbackForm.controls.feedback.touched" class="alert alert-danger">Feedback is required!</p>
+          <p *ngIf="feedbackForm.controls.feedback.errors?.minLength && feedbackForm.controls.feedback.errors?.maxLength && feedbackForm.controls.feedback.touched" class="alert alert-danger">The Feedback should be minimum 8 and maximum 100 characters!</p>
+        </div>
+        <br />
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+      <div>
+        {{msg}}
+      </div>
+    </div>
+  </div>
+
+</div>

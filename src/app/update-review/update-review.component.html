@@ -1,0 +1,61 @@
+<app-customer-layout></app-customer-layout>
+<div class="myContent">
+  <div class="container">
+    <form #updateReviewForm="ngForm" (ngSubmit)="updateReview(reviewComments.value)">
+      <div class="row">
+        <div class="col-md-4">
+        </div>
+        <div class="col-md-4">
+          <h4 style="text-align:center">Update Review Comments</h4>
+          <h6 style="text-align:right;color:dimgrey;font-size:small">All fields are mandatory</h6>
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Product Id</label>
+            </div>
+            <div class="col; input-group">
+              <input type="text" name="prodId" [ngModel]="productId" class="form-control qkinput" readonly>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Product Name</label>
+            </div>
+            <div class="col; input-group">
+              <input type="text" name="prodName" [ngModel]="productName" class="form-control qkinput" readonly>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Rating</label>
+            </div>
+            <div class="col; input-group">
+              <input type="number" name="prodRating" [ngModel]="rating" class="form-control qkinput" readonly>
+            </div>
+          </div>
+          <br />
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Review Comments</label>
+            </div>
+            <div class="col; input-group">
+              <input type="text" name="reviewComments" [ngModel]="comments" #reviewComments="ngModel" class="form-control qkinput" required ngModel>
+            </div>
+            <div *ngIf="reviewComments.errors && (reviewComments.dirty || reviewComments.touched)" class="text-danger-validation">
+              <div [hidden]="!reviewComments.errors.required">
+                <br />
+                Please enter the review comments.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="text-align:left">
+            <button type="submit" [disabled]="!updateReviewForm.form.valid" class="btn">Update</button> &nbsp;&nbsp;
+            <a routerLink="/viewRatings">Cancel</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

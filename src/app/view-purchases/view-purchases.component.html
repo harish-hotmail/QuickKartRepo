@@ -1,0 +1,31 @@
+<app-customer-layout></app-customer-layout>
+
+<div class="myContent">
+  <div style="text-align:center;">
+    <h3 style="text-align:left">You have purchased the following products.</h3>
+    <br />
+    <br />
+    <div class="table-responsive">
+      <table class="table" style="border:5px solid rgba(220,230,242,1);" *ngIf="purchases && purchases.length">
+        <tr style="background-color:rgba(220,230,242,1); font-size:12pt">
+          <th style="text-align:center;">Purchase ID</th>
+          <th style="text-align:center;">Product Name</th>
+          <th style="text-align:center;">Quantity Purchased</th>
+          <th style="text-align:center;">Date of Purchase</th>
+          <th style="text-align:center;">Action</th>
+        </tr>
+        <tr *ngFor="let purchase of purchases" style="background-color:white">
+          <td> {{purchase.purchaseId }} </td>
+          <td> {{purchase.productName}} </td>
+          <td> {{purchase.quantityPurchased}} </td>
+          <td> {{purchase.purchaseDate }} </td>
+          <td> <input type="button" class="btn btn-primary" title="Add Rating" (click)="rateProduct(purchase.productId, purchase.productName)" value="Rate Product" /></td>
+        </tr>
+      </table>
+    </div>
+    <div *ngIf="showMsgDiv" style="">
+      <h4 class="jumbotron" style="text-align:center;">No purchases made yet so far</h4>
+    </div>
+  </div>
+</div>
+

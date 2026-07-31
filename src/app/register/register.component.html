@@ -1,0 +1,72 @@
+<app-common-layout></app-common-layout>
+
+<div class="container">
+  <h3 style="text-align: center;">Registration Form</h3> <br />
+  <form [formGroup]="registerForm" (ngSubmit)="registerUser(registerForm)">
+    <div class="row">
+      <div class="col-md-4 offset-4">
+        <div class="form-group">
+          <label>Email ID</label>
+          <input type="text" class="form-control" formControlName="emailId">
+          <p *ngIf="registerForm.controls.emailId.errors?.required &&  registerForm.controls.emailId.touched" class="alert alert-danger">Email Id is required!</p>
+          <p *ngIf="registerForm.controls.emailId.errors?.minlength &&  registerForm.controls.emailId.touched" class="alert alert-danger">The EmailId should have atleast 12 chars in length!</p>
+          <p *ngIf="registerForm.controls.emailId.errors?.email &&  registerForm.controls.emailId.touched" class="alert alert-danger">The EmailId should is not in proper format!</p>
+        </div>
+      </div>
+    </div>
+    <br />
+    <div class="row">
+      <div class="col-md-4 offset-4">
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="form-control" formControlName="password">
+          <p *ngIf="registerForm.controls.password.errors?.required &&  registerForm.controls.password.touched" class="alert alert-danger">Password is required!</p>
+        </div>
+      </div>
+    </div>
+    <br />
+    <div class="row">
+      <div class="col-md-4 offset-4">
+        <div class="form-group">
+          <label>Gender : </label>&nbsp;&nbsp;
+          <input type="radio" formControlName="gender" name="gender" value="M" />
+          <label>&nbsp;Male</label>&nbsp;&nbsp;
+          <input type="radio" formControlName="gender" name="gender" value="F" />
+          <label>&nbsp;Female</label>
+          <p *ngIf="registerForm.controls.gender.errors?.required &&  registerForm.controls.gender.touched" class="alert alert-danger">Gender needs to be selected!</p>
+        </div>
+      </div>
+    </div>
+    <br />
+    <div class="row">
+      <div class="col-md-4 offset-4">
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" class="form-control" formControlName="dateOfbirth">
+          <p *ngIf="registerForm.controls.dateOfbirth.errors?.required &&  registerForm.controls.dateOfbirth.touched" class="alert alert-danger">Date of Birth is required!</p>
+          <p *ngIf="registerForm.controls.dateOfbirth.errors?.dateError &&  registerForm.controls.dateOfbirth.touched" class="alert alert-danger">{{registerForm.controls.dateOfbirth.errors?.dateError.message}}</p>
+        </div>
+      </div>
+    </div>
+    <br />
+    <div class="row">
+      <div class="col-md-4 offset-4">
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" class="form-control" formControlName="address">
+          <p *ngIf="registerForm.controls.address.errors?.required &&  registerForm.controls.address.touched" class="alert alert-danger">Address is required!</p>
+        </div>
+      </div>
+    </div>
+    <br />
+    <div class="row">
+      <div class="col-md-4 offset-4">
+        <button type="submit" class="btn btn-primary">Sign Up</button>
+      </div>
+    </div>
+  </form>
+
+  <div>
+    <p>{{msg}}</p>
+  </div>
+</div>

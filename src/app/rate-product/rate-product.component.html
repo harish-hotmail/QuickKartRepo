@@ -1,0 +1,68 @@
+<app-customer-layout></app-customer-layout>
+
+<div class="myContent">
+  <div class="container">
+    <form #rateProductForm="ngForm" (ngSubmit)="rateProduct(productId, productName, reviewRating.value, reviewComments.value)">
+      <div class="row">
+        <div class="col-md-4">
+        </div>
+        <div class="col-md-4">
+          <h4 style="text-align:center">Rate Product</h4>
+          <h6 style="text-align:right;color:dimgrey;font-size:small">All fields are mandatory</h6>
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Product Id</label>
+            </div>
+            <div class="col; input-group">
+              <input type="text" name="prodId" [ngModel]="productId" class="form-control qkinput" readonly>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Product Name</label>
+            </div>
+            <div class="col; input-group">
+              <input type="text" name="prodName" [ngModel]="productName" class="form-control qkinput" readonly>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Rating</label>
+            </div>
+            <div class="col; input-group">
+              <input type="number" name="revRating" [ngModel]="reviewRating" #reviewRating="ngModel" class="form-control qkinput" min="1" max="5" required ngModel>
+              <div *ngIf="reviewRating.errors && (reviewRating.dirty || reviewRating.touched)" class="text-danger-validation">
+                <div [hidden]="!reviewRating.errors.required">
+                  <br />
+                  Please enter rating.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Review Comments</label>
+            </div>
+            <div class="col; input-group">
+              <textarea name="revComments" #reviewComments="ngModel" class="form-control qkinput" required ngModel></textarea>
+              <div *ngIf="reviewRating.errors && (reviewRating.dirty || reviewRating.touched)" class="text-danger-validation">
+                <div [hidden]="!reviewRating.errors.required">
+                  <br />
+                  Please enter your comments.
+                </div>
+              </div>
+            </div>
+          </div>
+          <br />
+          <div class="form-group" style="text-align:left">
+            <button type="submit" [disabled]="!rateProductForm.form.valid" class="btn">Rate</button> &nbsp;&nbsp;
+            <a routerLink="/viewPurchases">Cancel</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+

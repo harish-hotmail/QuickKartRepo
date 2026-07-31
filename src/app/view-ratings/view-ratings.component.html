@@ -1,0 +1,56 @@
+<app-customer-layout></app-customer-layout>
+
+<div class="myContent">
+  <h4 *ngIf="!(ratings && ratings.length)">You are yet to rate the products you purchased.</h4>
+  <h4 *ngIf="ratings && ratings.length">You have rated the following products.</h4>
+  <br />
+  <div class="table-responsive">
+    <table class="table" style="border:2px solid rgba(220,230,242,1);" *ngIf="ratings && ratings.length">
+      <tr style="background-color:rgba(220,230,242,1); font-size:12pt">
+        <th>Product Id</th>
+        <th>Product Name</th>
+        <th>Ratings</th>
+        <th>Review Comments</th>
+        <th>Action(s)</th>
+      </tr>
+      <tr *ngFor="let rating of ratings" style="background-color:white">
+        <td>{{rating.productId}}</td>
+        <td>{{rating.productName}}</td>
+        <td>
+          <div *ngIf="rating.reviewRating == 1">
+            <i class="fa fas fa-star" style="color:gold;"></i>
+          </div>
+          <div *ngIf="rating.reviewRating == 2">
+            <i class="fa fas fa-star" style="color:gold;"></i>
+            <i class="fa fas fa-star" style="color:gold;"></i>
+          </div>
+          <div *ngIf="rating.reviewRating == 3">
+            <i class="fa fas fa-star" style="color:gold;"></i>
+            <i class="fa fas fa-star" style="color:gold;"></i>
+            <i class="fa fas fa-star" style="color:gold;"></i>
+          </div>
+          <div *ngIf="rating.reviewRating == 4">
+            <i class="fa fas fa-star" style="color:gold;"></i>
+            <i class="fa fas fa-star" style="color:gold;"></i>
+            <i class="fa fas fa-star" style="color:gold;"></i>
+            <i class="fa fas fa-star" style="color:gold;"></i>
+          </div>
+          <div *ngIf="rating.reviewRating == 5">
+            <i class="fa fas fa-star" style="color:gold;"></i>
+            <i class="fa fas fa-star" style="color:gold;"></i>
+            <i class="fa fas fa-star" style="color:gold;"></i>
+            <i class="fa fas fa-star" style="color:gold;"></i>
+            <i class="fa fas fa-star" style="color:gold;"></i>
+          </div>
+        </td>
+        <td>{{rating.reviewComments}}</td>
+        <td>
+          <button class="btn btn-primary" (click)="updateReview(rating.productId, rating.productName, rating.reviewRating, rating.reviewComments)">Update Review</button> &nbsp;&nbsp;
+          <button class="btn btn-primary" (click)="removeRating(rating)">Delete Rating</button>
+        </td>
+    </table>
+    <div *ngIf="showMsgDiv" style="">
+      <h4 class="jumbotron" style="text-align:center;">{{errMsg}}</h4>
+    </div>
+  </div>
+</div>
